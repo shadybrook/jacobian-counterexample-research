@@ -1,6 +1,6 @@
 # Beyond the certificate: geometry, dynamics, and arithmetic of a three-dimensional Keller counterexample
 
-Public repository: <https://github.com/shadybrook/jacobian-counterexample-audit>
+Public repository: <https://github.com/shadybrook/jacobian-counterexample-research>
 
 This repository develops a reproducible structural study of the polynomial map
 announced by Levent Alpoge on 20 July 2026. It begins with an independent exact
