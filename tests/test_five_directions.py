@@ -12,6 +12,15 @@ def test_collision_complement_boundary_polynomials_are_irreducible():
     assert factor(determinant) == determinant
     assert factor(omitted_coefficient) == omitted_coefficient
 
+    # The boundary degrees 2 and 3 generate Cl(P^3)=Z, and their relation
+    # lattice is generated primitively by (3,-2).
+    for quadratic_coefficient in range(-12, 13):
+        for cubic_coefficient in range(-12, 13):
+            if 2 * quadratic_coefficient + 3 * cubic_coefficient == 0:
+                assert quadratic_coefficient % 3 == 0
+                multiple = quadratic_coefficient // 3
+                assert cubic_coefficient == -2 * multiple
+
 
 def test_depressed_cubic_and_discriminant_identity():
     p, q, r, t, w = symbols("p q r t w", nonzero=True)

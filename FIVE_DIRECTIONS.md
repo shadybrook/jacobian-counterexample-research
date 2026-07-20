@@ -455,10 +455,12 @@ W^3-3\epsilon^2W+2\epsilon^3+\epsilon^N
 \]
 
 has the same \((\alpha,\beta)=(2,3)\) and degenerate leading cubic
-\((V-1)^2(V+2)\). One branch has derivative order \(2\), while the two
-branches near \(W=\epsilon\) have derivative order \((N+1)/2\). Thus those
-two inverse branches have arbitrarily large half-integral pole orders although
-\((\alpha,\beta)\) is fixed. Further Newton steps genuinely carry new
+\((V-1)^2(V+2)\). The two branches near \(W=\epsilon\) have displacement
+order \((N-1)/2\), but differentiation introduces the extra factor of
+\(\epsilon\): their derivative order, and hence their inverse-coordinate pole
+order, is \((N+1)/2\). One branch has derivative order \(2\). For even
+\(N>3\), the first two orders are half-integral and become arbitrarily large;
+for odd \(N\), they are integral. Further Newton steps genuinely carry new
 information.
 
 ### Why this matters

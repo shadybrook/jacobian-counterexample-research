@@ -106,7 +106,9 @@ being surrounded by avoidable overclaims.
     cubic `W^3+A*W+B`, the pole order is `min(alpha,2*beta/3)` outside the
     degenerate leading-cubic case. In that exceptional case the first Newton
     polygon is insufficient and later terms can produce arbitrarily larger
-    half-integral orders.
+    pole orders. For the displayed family, root displacement has order
+    `(N-1)/2`, while derivative vanishing and inverse-coordinate blow-up have
+    order `(N+1)/2`; the latter is half-integral when `N>3` is even.
 27. In the all-degree family, generic degrees `n >= 5` are not solvable by
     radicals. At a fixed good finite-field reduction whose regular Galois
     closure remains geometrically connected with group `S_n`, rational-fiber

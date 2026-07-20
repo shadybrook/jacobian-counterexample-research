@@ -99,6 +99,10 @@ Then \(g_0/f_0=i\notin\mathbb R\) but is algebraic over \(\mathbb R\), and
 f^2+g^2=0.
 \]
 
+This is the classical isotropy of the sum-of-two-squares form after extending
+scalars to \(\mathbb C\). It is included as a minimal teaching counterexample
+to a missing hypothesis, not as a novelty claim.
+
 Over \(\mathbb C\), or whenever \(k\) is algebraically closed in \(k(D)\),
 the simpler word ``nonconstant'' is safe.
 
@@ -363,11 +367,48 @@ removed. It always has \((\alpha,\beta)=(2,3)\), but after writing
 u^2(3\epsilon+u)+\epsilon^N=0.
 \]
 
-For \(N>3\), two roots have
-\(v(u)=(N-1)/2\) and derivative valuation \((N+1)/2\); the third branch has
-derivative valuation \(2\). Thus fixed \((\alpha,\beta)\) permits arbitrarily
-large half-integral escape orders. The full Newton tree, not merely the first
-polygon, is necessary.
+For \(N>3\), two roots have root-displacement valuation
+
+\[
+v(u)=\frac{N-1}{2}.
+\]
+
+This is not the inverse-coordinate blow-up exponent. Differentiating the
+depressed cubic at \(W=\epsilon+u\) gives
+
+\[
+3W^2-3\epsilon^2=6\epsilon u+3u^2,
+\]
+
+whose valuation on those two branches is
+
+\[
+1+\frac{N-1}{2}=\frac{N+1}{2}.
+\]
+
+Since the original leading coefficient \(r\) is a unit near the cusp and
+\(x=2/K'(W)\), the pole order of \(x\) is also \((N+1)/2\). It is neither
+\((N-1)/2\) nor \(N/2\). The third branch has derivative valuation \(2\).
+
+For a denominator-free check when \(N\) is even, put
+\(\epsilon=t^2\) and \(u=t^{N-1}v\). Dividing the shifted equation by
+\(t^{2N}\) gives
+
+\[
+3v^2+1+t^{N-3}v^3=0,
+\]
+
+while dividing the derivative by \(t^{N+1}\) gives
+
+\[
+6v+3t^{N-3}v^2.
+\]
+
+At \(t=0\), the two values of \(v\) solving \(3v^2+1=0\) are nonzero and
+simple. Hence the asserted orders follow without informal balancing. Odd
+\(N>3\) gives the same formulas with integral valuations; even \(N>3\) is the
+subfamily producing arbitrarily large half-integral pole orders. The full
+Newton tree, not merely the first polygon, is necessary.
 
 ### Confidence
 

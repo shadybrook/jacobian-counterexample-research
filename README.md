@@ -124,7 +124,9 @@ searches, and checked independently where finite computation could help.
    discriminant point gives pole order `k/2`. At the cusp, the first Newton
    polygon gives `min(alpha,2*beta/3)` under a separability condition. An
    explicit degenerate family shows that later Newton steps can create
-   arbitrarily larger half-integral escape orders.
+   arbitrarily larger half-integral escape orders. In that family the root
+   displacement is `(N-1)/2`, while derivative vanishing and inverse-coordinate
+   blow-up are `(N+1)/2`; half-integrality occurs for even `N>3`.
 5. **Maximal monodromy and arithmetic complexity.** Full `S_n` monodromy rules
    out generic radical inversion for `n>=5`. At suitable finite-field
    reductions, Chebotarev predicts the fixed-point distribution of `S_n` for
@@ -183,6 +185,9 @@ overlaps and non-claims.
   proofs, realistic applications, and explicit next conjectures.
 - `REFEREE_AUDIT_FIVE_RESULTS.md`: hidden-hypothesis audit, counterexamples to
   overbroad formulations, independent checks, and confidence assessments.
+- `FACTORIAL_COLLISION_CERTIFICATE.md`: standalone derivation of the collision
+  complement's class group, Picard group, factoriality, and unit group, with
+  dependencies and characteristic hypotheses made explicit.
 - `RESEARCH_FRONTIER.md`: proved new deductions, rejected routes, and the
   highest-value next theorem targets.
 - `PROMPT_AUDIT.md`: fulfillment check against the original project request.

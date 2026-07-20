@@ -113,7 +113,7 @@ def test_smooth_discriminant_contact_normal_form():
 
 
 def test_cusp_newton_polygon_regimes_and_degenerate_boundary():
-    e, u, w = symbols("e u w")
+    e, t, u, w = symbols("e t u w")
 
     # 2 beta < 3 alpha: alpha=2, beta=1; w=e^(1/3)v gives
     # leading equation v^3+1 and derivative order 2/3.
@@ -137,6 +137,42 @@ def test_cusp_newton_polygon_regimes_and_degenerate_boundary():
         degenerate = expand(w**3 - 3 * e**2 * w + 2 * e**3 + e**later_order)
         shifted = expand(degenerate.subs(w, e + u))
         assert shifted == u**3 + 3 * e * u**2 + e**later_order
+
+    # For even N, clear the half-integral epsilon valuations by epsilon=t^2
+    # and u=t^(N-1)v. The root displacement has epsilon-order (N-1)/2,
+    # whereas the derivative and inverse-coordinate pole have order (N+1)/2.
+    for later_order in (4, 6, 8):
+        shifted = u**3 + 3 * e * u**2 + e**later_order
+        ramified_equation = expand(
+            shifted.subs({e: t**2, u: t ** (later_order - 1) * v})
+            / t ** (2 * later_order)
+        )
+        assert ramified_equation == 3 * v**2 + 1 + t ** (later_order - 3) * v**3
+
+        derivative = 6 * e * u + 3 * u**2
+        ramified_derivative = expand(
+            derivative.subs({e: t**2, u: t ** (later_order - 1) * v})
+            / t ** (later_order + 1)
+        )
+        assert ramified_derivative == 6 * v + 3 * t ** (later_order - 3) * v**2
+
+    # For odd N, the same valuations are integral and require no ramified
+    # parameter. This separately checks that the family remains valid for all
+    # N>3 even though only even N produces half-integral orders.
+    for later_order in (5, 7, 9):
+        displacement_order = (later_order - 1) // 2
+        derivative_order = (later_order + 1) // 2
+        shifted = u**3 + 3 * e * u**2 + e**later_order
+        scaled_equation = expand(
+            shifted.subs(u, e**displacement_order * v) / e**later_order
+        )
+        assert scaled_equation == 3 * v**2 + 1 + e ** ((later_order - 3) // 2) * v**3
+
+        derivative = 6 * e * u + 3 * u**2
+        scaled_derivative = expand(
+            derivative.subs(u, e**displacement_order * v) / e**derivative_order
+        )
+        assert scaled_derivative == 6 * v + 3 * e ** ((later_order - 3) // 2) * v**2
 
 
 def _trim(poly):
